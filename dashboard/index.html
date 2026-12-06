@@ -120,11 +120,10 @@
 
   <footer>
     Data: <a href="https://archive.ics.uci.edu/dataset/352/online+retail">Online Retail</a> by Daqing Chen, UCI Machine Learning Repository, licensed CC BY 4.0.
-    Analysis by <a href="https://surya-pratap-singh-three.vercel.app/">Surya Pratap Singh</a>.
   </footer>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 const gbp = (v, digits = 0) => '£' + Number(v).toLocaleString('en-GB', { maximumFractionDigits: digits, minimumFractionDigits: digits });
 const gbpShort = (v) => (Math.abs(v) >= 1e6 ? `£${(v / 1e6).toFixed(2)}M` : `£${Math.round(v / 1e3)}k`);

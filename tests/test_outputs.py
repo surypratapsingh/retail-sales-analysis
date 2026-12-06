@@ -88,6 +88,17 @@ class Deliverables(unittest.TestCase):
         self.assertIn("Could not load the figures", INDEX)
 
 
+class PublicPage(unittest.TestCase):
+    def test_external_script_has_integrity_hash(self):
+        tags = re.findall(r"<script[^>]+src=\"https?://[^>]+>", INDEX)
+        self.assertTrue(tags)
+        for tag in tags:
+            self.assertIn('integrity="sha384-', tag)
+
+    def test_no_personal_name_in_dashboard(self):
+        self.assertNotIn("Surya", INDEX)
+
+
 @unittest.skipUnless(DB.exists(), "data/retail.db not present (not in git)")
 class DatabaseClaims(unittest.TestCase):
     def setUp(self):
